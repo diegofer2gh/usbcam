@@ -1,0 +1,43 @@
+README.md
+  s_b9bbdcf48549e2::t_30d53510f3a8b2 65-88,99
+app/build.gradle.kts
+  s_b9bbdcf48549e2::t_64163d318d566c 22-23
+app/src/main/java/com/ankai/cardvr/service/MainService.java
+  s_b9bbdcf48549e2::t_93d33beee2b2af 228-230,249-251
+app/src/main/java/p000a/p004b/p005a/HandlerC0003c.java
+  s_b9bbdcf48549e2::t_9b360c03737def 105-112
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/ViewOnClickListenerC0094n.java
+  s_b9bbdcf48549e2::t_9fbc7d62774843 17-18,119-124,309-310,314-447,495-521,607-608,610-613,616-621,709-728
+app/src/main/res/values-es-rES/strings.xml
+  s_b9bbdcf48549e2::t_742e6c7beff932 71-72
+app/src/main/res/values/strings.xml
+  s_b9bbdcf48549e2::t_473bfed665d83c 71-72
+release/update.json
+  s_b9bbdcf48549e2::t_e2611b5ba9d11c 2-5
+tools/audit_hidden_views.py
+  s_244cfa69a2e666::t_b39f7bc1bf67a1 1-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "9dcf725b9a7fdac609cc48944e62c07a105a0443",
+  "prompts": {},
+  "sessions": {
+    "s_244cfa69a2e666": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5e0ad95effeTmemK5GY1r65U1",
+        "model": "inditex/KAIA/deepseek-v4.1-flash"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    },
+    "s_b9bbdcf48549e2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5dfd620effevX9sKHFuOe5Ll5",
+        "model": "inditex/KAIA/deepseek-v4.1-flash"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    }
+  }
+}
