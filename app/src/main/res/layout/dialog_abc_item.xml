@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="15.0sp" android:textColor="@android:color/white" android:id="@id/key_tv" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="4.0" />
+    <TextView android:textSize="15.0sp" android:textColor="@android:color/white" android:id="@id/value_tv" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="6.0" />
+    <Button android:textSize="15.0sp" android:textColor="@android:color/white" android:id="@id/item_btn" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="2.0" />
+</LinearLayout>

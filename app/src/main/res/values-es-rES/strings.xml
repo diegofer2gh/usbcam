@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fork additions: in-app updates and GitHub issue reporting -->
+    <string name="update_available">Actualización disponible</string>
+    <string name="update_versions">Instalada %1$s → %2$s %3$s</string>
+    <string name="update_size">(%1$.1f MB)</string>
+    <string name="update_pauses">La cámara sigue grabando mientras se descarga la actualización.</string>
+    <string name="update_no_internet">Sin conexión a internet. Conecta el equipo y vuelve a intentarlo.</string>
+    <string name="update_check_failed">No se pudo comprobar si hay actualizaciones: %1$s</string>
+    <string name="update_failed">La actualización falló.</string>
+    <string name="update_download_http">El servidor respondió HTTP %1$d.</string>
+    <string name="update_download_damaged">El archivo descargado está incompleto o dañado.</string>
+    <string name="update_save_failed">No se pudo guardar el APK descargado.</string>
+    <string name="update_not_apk">El archivo descargado no es un APK válido.</string>
+    <string name="update_wrong_app">El archivo descargado pertenece a otra aplicación (%1$s).</string>
+    <string name="update_not_newer">La compilación descargada (%1$s) no es más reciente que la instalada (%2$s).</string>
+    <string name="update_install_cancelled">Instalación cancelada.</string>
+    <string name="update_install_conflict">Instalación rechazada: ya hay otra versión de la app instalada con una firma distinta.</string>
+    <string name="update_install_storage">Instalación fallida: no queda espacio libre suficiente.</string>
+    <string name="update_install_failed">Instalación fallida: %1$s</string>
+    <string name="downloading">Descargando…</string>
+    <string name="downloading_progress">Descargando… %1$s%%</string>
+    <string name="install_confirm">Confirma la instalación en el diálogo del sistema.</string>
+    <string name="needs_install_permission">Esta app necesita permiso para instalar aplicaciones. Concédelo y vuelve a intentarlo.</string>
+    <string name="btn_update_now">Actualizar ahora</string>
+    <string name="btn_skip_version">Omitir esta versión</string>
+    <string name="btn_later">Más tarde</string>
+    <string name="btn_retry">Reintentar</string>
+    <string name="btn_release_page">Página de la versión</string>
+    <string name="btn_allow">Permitir</string>
+    <string name="btn_hide">Ocultar</string>
+    <string name="update_status_idle">Sin comprobar todavía.</string>
+    <string name="update_status_checking">Comprobando actualizaciones…</string>
+    <string name="update_status_uptodate">Tienes la última versión.</string>
+    <string name="update_status_available">La versión %1$s está disponible.</string>
+    <string name="update_status_downloading">Descargando %1$s…</string>
+    <string name="update_status_downloading_pct">Descargando %1$s… %2$s%%</string>
+    <string name="update_status_needs_permission">Esperando el permiso de instalación.</string>
+    <string name="update_status_installing">Instalando %1$s…</string>
+    <string name="btn_check_updates">Buscar actualizaciones</string>
+    <string name="btn_show_update">Ver la actualización disponible</string>
+    <string name="about_check_updates">Buscar actualizaciones</string>
+    <string name="about_report_issue">Informar de un problema</string>
+    <string name="about_auto_check">Buscar automáticamente</string>
+    <string name="diagnostics_title">Diagnóstico</string>
+    <string name="diagnostics_desc">Todo lo que ha hecho la app recientemente: eventos USB, respuestas del firmware, grabación e intentos de actualización. Adjúntalo a un issue de GitHub para que el problema se pueda reproducir.</string>
+    <string name="diagnostics_share">Compartir registro</string>
+    <string name="diagnostics_issue">Issue en GitHub</string>
+    <string name="diagnostics_share_chooser">Compartir el registro de diagnóstico</string>
+    <string name="diagnostics_share_failed">No se pudo compartir el registro.</string>
+    <string name="diagnostics_issue_failed">No se pudo abrir el navegador.</string>
+    <string name="diagnostics_issue_title">USBCAM v%1$s — informe de diagnóstico</string>
+    <string name="diagnostics_issue_body">**Qué ha pasado**\n\n\n**Pasos para reproducirlo**\n\n\n**Registro de diagnóstico (últimas líneas)**\n\n```\n%1$s\n```\n\n_Adjunta el registro completo exportado desde la app (Diagnóstico → Compartir registro) si es posible._</string>
+</resources>

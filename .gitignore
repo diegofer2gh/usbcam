@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+app/build/
+captures/
+local.properties
+
+# Signing material (never commit)
+keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Tooling scratch
+*.hprof

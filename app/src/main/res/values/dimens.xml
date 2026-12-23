@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bubble_toast_size">25.0sp</dimen>
+    <dimen name="circle_btn_margin">10.0dip</dimen>
+    <dimen name="circle_btn_size">65.0dip</dimen>
+    <dimen name="divider_size">2.0dip</dimen>
+    <dimen name="head_size">68.0dip</dimen>
+    <dimen name="menu_txt_size">20.0sp</dimen>
+    <dimen name="menu_txt_size_max">23.0sp</dimen>
+    <dimen name="menu_txt_size_min">16.0sp</dimen>
+    <dimen name="msg_txt_size">20.0sp</dimen>
+    <dimen name="round_btn_height">60.0dip</dimen>
+    <dimen name="round_btn_radius">20.0dip</dimen>
+    <dimen name="round_btn_width">120.0dip</dimen>
+    <dimen name="seek_bar_height">12.0dip</dimen>
+    <dimen name="settings_item_size">60.0dip</dimen>
+    <dimen name="settings_item_size_double">100.0dip</dimen>
+    <dimen name="settings_txt_size">20.0sp</dimen>
+    <dimen name="tab_size">50.0dip</dimen>
+    <dimen name="tab_view_height">40.0dip</dimen>
+    <dimen name="tip_txt_size">16.0sp</dimen>
+    <dimen name="title_txt_size">23.0sp</dimen>
+    <dimen name="toggle_btn_height">46.0dip</dimen>
+    <dimen name="toggle_btn_width">80.0dip</dimen>
+</resources>

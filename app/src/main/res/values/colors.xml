@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="backward_txt">#ff79cea2</color>
+    <color name="btn_disable">#c0a9b7b7</color>
+    <color name="btn_normal">#c0e12229</color>
+    <color name="btn_pressed">#ffe12229</color>
+    <color name="bubble_toast_color">#fffcfcfc</color>
+    <color name="divider_color">#c01d1d1d</color>
+    <color name="forward_txt">#ff61a2e6</color>
+    <color name="main_bg">#ff000000</color>
+    <color name="main_fragment_bg">#ff282828</color>
+    <color name="main_head_bg">#ff1f1f1f</color>
+    <color name="main_tab_bg">#ff1f1f1f</color>
+    <color name="playback_txt">#ff61a2e6</color>
+    <color name="settings_txt_color">#fff1f2f3</color>
+    <color name="tab_view_color">#ff4294ea</color>
+    <color name="txt_disable">#ffa9b7b7</color>
+    <color name="txt_normal">#fff1f2f3</color>
+    <color name="txt_pressed">#ff63c2eb</color>
+    <color name="txt_warn">#ff35a4f2</color>
+</resources>

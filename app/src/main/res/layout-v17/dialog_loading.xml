@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/loading_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="15.0dip" android:src="@drawable/loading_circle" />
+    <TextView android:id="@id/msg_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="15.0dip" android:text="" android:layout_centerInParent="true" style="@style/msg_txt" />
+    <Button android:id="@id/cancel_btn" android:background="@drawable/btn_selector" android:paddingLeft="35.0dip" android:paddingTop="15.0dip" android:paddingRight="35.0dip" android:paddingBottom="15.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/btn_cancel" android:layout_centerInParent="true" android:paddingStart="35.0dip" android:paddingEnd="35.0dip" style="@style/menu_txt_max" />
+</LinearLayout>

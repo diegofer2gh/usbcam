@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:id="@id/tab_view" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textSize="23.0sp" android:gravity="center" android:id="@id/tab_dvr" android:layout_width="0.0dip" android:layout_height="@dimen/tab_view_height" android:text="@string/tab_dvr" android:layout_weight="1.0" />
+        <TextView android:textSize="23.0sp" android:gravity="center" android:id="@id/tab_adas" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="@dimen/tab_view_height" android:text="@string/tab_adas" android:layout_weight="1.0" />
+        <TextView android:textSize="23.0sp" android:gravity="center" android:id="@id/tab_others" android:visibility="gone" android:layout_width="0.0dip" android:layout_height="@dimen/tab_view_height" android:layout_weight="1.0" />
+    </LinearLayout>
+    <View android:background="@color/divider_color" android:layout_width="fill_parent" android:layout_height="@dimen/divider_size" />
+    <FrameLayout android:id="@id/content_view" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="15.0dip" android:layout_marginRight="15.0dip" android:layout_marginStart="15.0dip" android:layout_marginEnd="15.0dip" />
+</LinearLayout>

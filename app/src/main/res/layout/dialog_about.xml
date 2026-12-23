@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="3.0">
+        <RelativeLayout android:id="@id/abc_0" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ImageView android:id="@id/ic_launcher_iv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_launcher" android:layout_centerInParent="true" />
+        </RelativeLayout>
+        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/abc_1" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <TextView android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="@string/app_version" style="@style/menu_txt_min" />
+            <TextView android:textColor="@android:color/white" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="@string/fw_version" style="@style/menu_txt_min" />
+            <TextView android:textColor="@android:color/white" android:id="@id/isp_version_label" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" android:text="@string/isp_version" style="@style/menu_txt_min" />
+        </LinearLayout>
+        <LinearLayout android:gravity="start" android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="3.5">
+            <TextView android:id="@id/app_version_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" style="@style/menu_txt_min" />
+            <TextView android:id="@id/fw_version_tv" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" style="@style/menu_txt_min" />
+            <TextView android:id="@id/isp_version_tv" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:layout_marginBottom="10.0dip" style="@style/menu_txt_min" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:background="@android:color/darker_gray" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    <Button android:gravity="center" android:id="@id/about_check_version_btn" android:background="@drawable/event_selector" android:layout_width="fill_parent" android:layout_height="0.0dip" android:text="@string/about_check_version" android:layout_weight="1.0" style="@style/menu_txt" />
+    <View android:background="@android:color/darker_gray" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    <Button android:gravity="center" android:id="@id/about_report_issue_btn" android:background="@drawable/event_selector" android:layout_width="fill_parent" android:layout_height="0.0dip" android:text="@string/about_report_issue" android:layout_weight="1.0" style="@style/menu_txt" />
+    <View android:background="@android:color/darker_gray" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+    <Button android:gravity="center" android:id="@id/about_back_btn" android:background="@drawable/event_selector" android:layout_width="fill_parent" android:layout_height="0.0dip" android:text="@string/about_back" android:layout_weight="1.0" style="@style/menu_txt" />
+</LinearLayout>

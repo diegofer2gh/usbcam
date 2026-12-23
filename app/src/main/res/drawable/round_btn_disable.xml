@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/btn_disable" />
+    <corners android:topLeftRadius="@dimen/round_btn_radius" android:topRightRadius="@dimen/round_btn_radius" android:bottomLeftRadius="@dimen/round_btn_radius" android:bottomRightRadius="@dimen/round_btn_radius" />
+    <size android:height="@dimen/round_btn_height" android:width="@dimen/round_btn_width" />
+</shape>
