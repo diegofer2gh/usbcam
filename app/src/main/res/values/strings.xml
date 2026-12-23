@@ -181,4 +181,8 @@
     <string name="diagnostics_issue_failed">Could not open the browser.</string>
     <string name="diagnostics_issue_title">USBCAM v%1$s — diagnostic report</string>
     <string name="diagnostics_issue_body">**What happened**\n\n\n**Steps to reproduce**\n\n\n**Diagnostic log (latest lines)**\n\n```\n%1$s\n```\n\n_Please attach the full log exported from the app (Diagnostics → Share log) if possible._</string>
+    <!-- Fork: extracting protected clips from the camera and sharing them -->
+    <string name="share_chooser">Send the recording to…</string>
+    <string name="share_failed">Could not prepare the file to share.</string>
+    <string name="share_permission_needed">Storage permission is needed to save recordings outside the camera.</string>
 </resources>

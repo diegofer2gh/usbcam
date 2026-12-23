@@ -18,3 +18,6 @@ keystore.properties
 
 # Tooling scratch
 *.hprof
+
+# Built release artifacts are published as GitHub release assets, not committed
+release/*.apk

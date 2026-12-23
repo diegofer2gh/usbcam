@@ -43,7 +43,26 @@ answers. It has been replaced by an updater that reads **this repository's GitHu
 * `android:versionCode`/`versionName` in `app/build.gradle.kts` must be bumped for every
   release, otherwise the updater will refuse to install it.
 
-### 2. "Report a problem" with the diagnostic log
+### 2. Rescue protected recordings (save + share)
+
+The vendor's "protect" action does not copy anything: it renames the clip on the **camera's**
+storage from `MOVI0001.avi` to `LOCK0001.avi` so the loop recorder never overwrites it. That
+storage is only reachable through the proprietary DVR service — Android file managers cannot
+browse it, and the vendor app offered no way to get a protected clip out. So a clip you asked
+to keep was effectively trapped in the camera.
+
+The playback screen now exposes two actions for the selected clips:
+
+* **Save** (the download icon, previously hidden) pulls the clip into
+  `/sdcard/MyDvr/download/`, which *is* visible to file managers.
+* **Share** (new icon) pulls the clip into the app cache and opens the system share sheet, so
+  it can go straight to Google Drive, a chat app, or any other target without leaving the app.
+
+Both actions work on multi-selections: the protocol extracts one clip per command, so the app
+queues the selection and advances on each completion. Storage permission is requested the
+first time an action is used.
+
+### 3. "Report a problem" with the diagnostic log
 
 `Settings → About → Report a problem` opens a diagnostics screen with:
 
@@ -54,7 +73,7 @@ answers. It has been replaced by an updater that reads **this repository's GitHu
   lines in the body. GitHub's issue form cannot accept file attachments by URL, so the full
   log is offered through the share sheet as well.
 
-### 3. Crash visibility
+### 4. Crash visibility
 
 The original app silently wrote stack traces to `/sdcard/MyDvr/crash`. The fork keeps that
 behaviour but also mirrors them into the diagnostic log, so a crash is included in the next

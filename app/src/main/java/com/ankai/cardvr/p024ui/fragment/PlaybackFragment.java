@@ -385,5 +385,9 @@ public class PlaybackFragment extends Fragment implements AdapterView.OnItemClic
         }
         this.f459b.setText(m529f());
         this.f461d.notifyDataSetChanged();
+        // Fork: the action bar has to reflect the new selection size as items are ticked.
+        if (this.f466i != null) {
+            this.f466i.m509a().m505a(this.f465h, !this.f463f.isEmpty());
+        }
     }
 }

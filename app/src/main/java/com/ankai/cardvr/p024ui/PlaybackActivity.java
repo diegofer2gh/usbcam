@@ -1,6 +1,7 @@
 package com.ankai.cardvr.p024ui;
 
 import com.die2ff.usbcam.R;
+import com.die2ff.usbcam.share.ShareFiles;
 import android.content.res.Resources;
 import android.os.AsyncTask;
 import android.util.Log;
@@ -45,6 +46,21 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
 
     /* JADX INFO: renamed from: i */
     public ImageView f414i;
+
+    /** Fork: sends the selected clips to the system share sheet. */
+    public ImageView f501S;
+
+    /**
+     * Fork: clips already pulled out of the camera and waiting to be shared. They are staged
+     * in the app cache because the camera's storage is not browsable.
+     */
+    private final java.util.ArrayList<java.io.File> f502T = new java.util.ArrayList<>();
+
+    /** Fork: which action the pending download is for (save locally vs. share). */
+    private boolean f503U;
+
+    /** Fork: clips waiting to be pulled out of the camera, one command at a time. */
+    private final java.util.ArrayDeque<MediaItem> f504V = new java.util.ArrayDeque<>();
 
     /* JADX INFO: renamed from: j */
     public ImageView f415j;
@@ -305,6 +321,12 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
     @Override // com.ankai.cardvr.p024ui.BaseActivity, p000a.p004b.p017d.p018g.InterfaceC0108a
     /* JADX INFO: renamed from: e */
     public void mo190e(InterfaceC0105d interfaceC0105d, String str) {
+        if (!this.f504V.isEmpty()) {
+            // Skip the failed clip and keep going with the rest of the selection.
+            m511c();
+            return;
+        }
+        this.f503U = false;
         if (m471l()) {
             C0017f.m135b().m140a(this, " '" + str.substring(str.lastIndexOf("/") + 1) + "' " + getString(R.string.download_error), 2000);
         }
@@ -331,7 +353,11 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
         this.f413h = (ImageView) findViewById(R.id.delete_iv);
         this.f413h.setOnClickListener(this);
         this.f414i = (ImageView) findViewById(R.id.download_iv);
+        this.f414i.setOnClickListener(this);
         this.f414i.setVisibility(8);
+        this.f501S = (ImageView) findViewById(R.id.share_iv);
+        this.f501S.setOnClickListener(this);
+        this.f501S.setVisibility(8);
         this.f415j = (ImageView) findViewById(R.id.change_position_iv);
         this.f415j.setOnClickListener(this);
         this.f416k = (ImageView) findViewById(R.id.unlock_tab);
@@ -372,6 +398,9 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
     @Override // com.ankai.cardvr.p024ui.BaseActivity
     /* JADX INFO: renamed from: n */
     public void mo473n() {
+        this.f504V.clear();
+        this.f502T.clear();
+        this.f503U = false;
         ProxyService.m695c().mo30A();
         Iterator<Map.Entry<String, List<MediaItem>>> it = C0015d.m122b().f88a.entrySet().iterator();
         while (it.hasNext()) {
@@ -422,7 +451,18 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
                 m502a(EnumC0007a.DELETE);
                 break;
             case R.id.download_iv /* 2131034137 */:
-                m502a(EnumC0007a.DOWNLOAD);
+                // Fork: save the selection to /sdcard/MyDvr/download (visible to file managers).
+                this.f503U = false;
+                if (m512a()) {
+                    m502a(EnumC0007a.DOWNLOAD);
+                }
+                break;
+            case R.id.share_iv /* fork */:
+                // Fork: pull the clip into the cache and open the share sheet.
+                this.f503U = true;
+                if (m512a()) {
+                    m502a(EnumC0007a.DOWNLOAD);
+                }
                 break;
             case R.id.image_tab /* 2131034151 */:
                 m501a(this.f422q, EnumC0011e.IMAGE);
@@ -521,10 +561,42 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
     @Override // com.ankai.cardvr.p024ui.BaseActivity, p000a.p004b.p017d.p018g.InterfaceC0108a
     /* JADX INFO: renamed from: k */
     public void mo202k(InterfaceC0105d interfaceC0105d, String str) {
+        C0017f.m135b().m144b(this);
+        if (!this.f504V.isEmpty()) {
+            // More clips from the same selection are still pending.
+            m511c();
+            return;
+        }
+        if (this.f503U) {
+            // The clip is now in the app cache; hand it to the system share sheet.
+            this.f503U = false;
+            java.util.List<java.io.File> files = new java.util.ArrayList<>();
+            for (java.io.File file : this.f502T) {
+                if (file.exists() && file.length() > 0) {
+                    files.add(file);
+                }
+            }
+            if (files.isEmpty() && str != null) {
+                java.io.File reported = new java.io.File(str);
+                if (reported.exists()) {
+                    files.add(reported);
+                }
+            }
+            if (files.isEmpty()) {
+                C0017f.m135b().m139a(this, R.string.share_failed, 2000);
+                return;
+            }
+            try {
+                ShareFiles.share(this, files, getString(R.string.share_chooser));
+            } catch (Exception e) {
+                com.die2ff.usbcam.log.AppLog.e("Playback", "could not share the clip", e);
+                C0017f.m135b().m139a(this, R.string.share_failed, 2000);
+            }
+            return;
+        }
         if (m471l()) {
             C0017f.m135b().m140a(this, " '" + str.substring(str.lastIndexOf("/") + 1) + "' " + getString(R.string.download_completion), 2000);
         }
-        C0017f.m135b().m144b(this);
     }
 
     /* JADX INFO: renamed from: a */
@@ -579,25 +651,103 @@ public class PlaybackActivity extends BaseActivity implements View.OnClickListen
                 this.f412g.setVisibility(8);
             }
             this.f413h.setVisibility(0);
+            // Fork: extracting a locked clip is the whole point of this screen.
+            this.f414i.setVisibility(0);
+            this.f501S.setVisibility(0);
             return;
         }
         this.f411f.setVisibility(8);
         this.f412g.setVisibility(8);
         this.f413h.setVisibility(8);
         this.f414i.setVisibility(8);
+        this.f501S.setVisibility(8);
     }
 
     /* JADX INFO: renamed from: a */
     public /* synthetic */ void m506a(Object obj) {
         if (obj == EnumC0007a.DOWNLOAD) {
-            MediaItem mediaItemM528e = this.f421p.m528e();
-            if (mediaItemM528e != null) {
-                ProxyService.m695c().mo40a(mediaItemM528e, new File(C0010d.m99a(C0010d.m112c(), "download"), mediaItemM528e.m650d()).getAbsolutePath());
+            java.util.List<MediaItem> selected = m510b();
+            if (selected.isEmpty()) {
                 return;
             }
+            this.f502T.clear();
+            this.f504V.clear();
+            this.f504V.addAll(selected);
+            if (this.f503U) {
+                // Share: pull every selected clip into the app cache, where the FileProvider
+                // can serve it to the share sheet.
+                ShareFiles.clearStaged(this);
+            }
+            m511c();
             return;
         }
         new AsyncTaskC0187b((EnumC0007a) obj).execute(new Void[0]);
+    }
+
+    /** Fork: code used when asking for WRITE_EXTERNAL_STORAGE before extracting a clip. */
+    private static final int REQUEST_STORAGE = 0x5bca;
+
+    /** Fork: true when the app may write to the shared storage the camera folder lives in. */
+    private boolean m512a() {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.M) {
+            return true;
+        }
+        String permission = android.Manifest.permission.WRITE_EXTERNAL_STORAGE;
+        if (checkSelfPermission(permission) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            return true;
+        }
+        requestPermissions(new String[]{permission}, REQUEST_STORAGE);
+        return false;
+    }
+
+    @Override // android.app.Activity
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode != REQUEST_STORAGE) {
+            return;
+        }
+        boolean granted = results.length > 0
+                && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED;
+        if (granted) {
+            m502a(EnumC0007a.DOWNLOAD);
+            return;
+        }
+        C0017f.m135b().m139a(this, R.string.share_permission_needed, 2000);
+        this.f503U = false;
+    }
+
+    /** Fork: every clip currently ticked in the list, in the order the adapter shows them. */
+    private java.util.List<MediaItem> m510b() {
+        java.util.List<MediaItem> selected = new java.util.ArrayList<>();
+        PlaybackFragment fragment = this.f421p;
+        if (fragment == null) {
+            return selected;
+        }
+        java.util.List<Integer> indexes = fragment.m530g();
+        for (MediaItem item : fragment.m524b()) {
+            if (indexes.contains(Integer.valueOf(item.m645b()))) {
+                selected.add(item);
+            }
+        }
+        return selected;
+    }
+
+    /** Fork: asks the camera for the next queued clip (the protocol handles one at a time). */
+    private void m511c() {
+        MediaItem next = this.f504V.poll();
+        if (next == null) {
+            return;
+        }
+        File target;
+        if (this.f503U) {
+            target = new File(ShareFiles.shareDir(this), next.m650d());
+            this.f502T.add(target);
+        } else {
+            // Save: the vendor's own folder, which Android file managers can browse.
+            target = new File(C0010d.m99a(C0010d.m112c(), "download"), next.m650d());
+        }
+        C0017f.m135b().m143b(this, next.m650d());
+        ProxyService.m695c().mo40a(next, target.getAbsolutePath());
     }
 
     /* JADX INFO: renamed from: a */

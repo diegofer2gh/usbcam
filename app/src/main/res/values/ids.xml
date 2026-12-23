@@ -137,6 +137,7 @@
     <item type="id" name="settings_dvr_window_layout" />
     <item type="id" name="settings_dvr_window_tb" />
     <item type="id" name="settings_view" />
+    <item type="id" name="share_iv" />
     <item type="id" name="snapshot_iv" />
     <item type="id" name="sos_record_iv" />
     <item type="id" name="status_iv" />
