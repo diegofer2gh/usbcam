@@ -1,0 +1,235 @@
+.tool-versions
+  s_244cfa69a2e666::t_d58eeb5022ef36 1
+app/src/main/java/com/ankai/cardvr/p024ui/PlayingActivity.java
+  s_244cfa69a2e666::t_9bfac38e0e46a0 1-521
+app/src/main/java/com/ankai/cardvr/p024ui/fragment/PlaybackFragment.java
+  s_244cfa69a2e666::t_822c506c0789a8 1-389
+app/src/main/java/com/ankai/cardvr/p024ui/view/FloatWindow.java
+  s_244cfa69a2e666::t_53805b09277ddf 1-433
+app/src/main/java/com/ankai/cardvr/receiver/MainBroadcastReceiver.java
+  s_3a3ddd7e3a45a3::t_f16eec910100f0 1-189
+app/src/main/java/com/ankai/cardvr/service/UpgradeService.java
+  s_244cfa69a2e666::t_1c0f1bf28a19f2 1-977
+app/src/main/java/com/ankai/coreadas/AdasConfig.java
+  s_3a3ddd7e3a45a3::t_fad014cd558574 1-169
+app/src/main/java/com/ankai/coreadas/CarInfo.java
+  s_3a3ddd7e3a45a3::t_8b695584e71edf 1-80
+app/src/main/java/com/ankai/coreadas/FcwInfo.java
+  s_3a3ddd7e3a45a3::t_923902cb911456 1-76
+app/src/main/java/com/ankai/coreadas/LaneInfo.java
+  s_3a3ddd7e3a45a3::t_153573bd5c159d 1-61
+app/src/main/java/com/ankai/coreadas/LdwInfo.java
+  s_3a3ddd7e3a45a3::t_acd72919011f08 1-68
+app/src/main/java/com/ankai/coreadas/ProcessResult.java
+  s_3a3ddd7e3a45a3::t_d64c6714955317 1-71
+app/src/main/java/com/ankai/coreadas/RectInt.java
+  s_3a3ddd7e3a45a3::t_6aefe8462e09f9 1-71
+app/src/main/java/com/ankai/coreadas/draw/BaseDraw.java
+  s_3a3ddd7e3a45a3::t_22c56588048126 1-33
+app/src/main/java/com/ankai/coredvr/AbstractDvr.java
+  s_244cfa69a2e666::t_a8f976997d0cd0 1-1983
+app/src/main/java/com/ankai/coredvr/DvrConfig.java
+  s_3a3ddd7e3a45a3::t_abdb003609747c 1-119
+app/src/main/java/com/ankai/coredvr/DvrSettings.java
+  s_3a3ddd7e3a45a3::t_809905bc83b451 1-316
+app/src/main/java/com/ankai/coredvr/DvrStatus.java
+  s_3a3ddd7e3a45a3::t_64e44353ef05d0 1-292
+app/src/main/java/com/ankai/coredvr/MediaItem.java
+  s_3a3ddd7e3a45a3::t_0e9cd398519702 1-193
+app/src/main/java/com/ankai/coredvr/ReviewItem.java
+  s_3a3ddd7e3a45a3::t_55a3acd89310b3 1-135
+app/src/main/java/com/ankai/dvr/receiver/BootBroadcastReceiver.java
+  s_3a3ddd7e3a45a3::t_8f585b6da63db5 1-14
+app/src/main/java/com/ankai/dvr/service/AbstractService.java
+  s_3a3ddd7e3a45a3::t_80a442f79fc139 1-40
+app/src/main/java/com/ankai/dvr/service/ProxyService.java
+  s_3a3ddd7e3a45a3::t_ffcb4f453e3fff 1-203
+app/src/main/java/com/ankai/libs/Avilib.java
+  s_3a3ddd7e3a45a3::t_9a1fc60037477b 1-16
+app/src/main/java/com/ankai/libs/C0221BS.java
+  s_3a3ddd7e3a45a3::t_3ad9da7c5bc52e 1-15
+app/src/main/java/com/ankai/libs/Security.java
+  s_3a3ddd7e3a45a3::t_2eeb7f55d65eab 1-16
+app/src/main/java/p000a/p001a/p002a/p003a/C0000a.java
+  s_3a3ddd7e3a45a3::t_d0e7a199aa5037 1-13
+app/src/main/java/p000a/p004b/p005a/AbstractHandlerC0001a.java
+  s_3a3ddd7e3a45a3::t_a7791e55017869 1-312
+app/src/main/java/p000a/p004b/p005a/InterfaceC0002b.java
+  s_3a3ddd7e3a45a3::t_57c5cd81fb4cff 1-7
+app/src/main/java/p000a/p004b/p006b/p007c/C0009c.java
+  s_3a3ddd7e3a45a3::t_21e10d7cd01f31 1-46
+app/src/main/java/p000a/p004b/p006b/p007c/C0010d.java
+  s_3a3ddd7e3a45a3::t_66a7bf1e11aff9 1-399
+app/src/main/java/p000a/p004b/p006b/p007c/EnumC0007a.java
+  s_3a3ddd7e3a45a3::t_337d17e17f63e3 1-11
+app/src/main/java/p000a/p004b/p006b/p007c/EnumC0011e.java
+  s_3a3ddd7e3a45a3::t_cd055fe9c92a12 1-23
+app/src/main/java/p000a/p004b/p006b/p007c/HandlerC0008b.java
+  s_3a3ddd7e3a45a3::t_c0182da424b7d4 1-21
+app/src/main/java/p000a/p004b/p006b/p008d/C0015d.java
+  s_3a3ddd7e3a45a3::t_d01fd576d136d7 1-127
+app/src/main/java/p000a/p004b/p006b/p008d/C0016e.java
+  s_3a3ddd7e3a45a3::t_5b784d41db6c2b 1-44
+app/src/main/java/p000a/p004b/p006b/p008d/C0017f.java
+  s_244cfa69a2e666::t_ca69bb32855a9f 1-155
+app/src/main/java/p000a/p004b/p006b/p008d/C0018g.java
+  s_3a3ddd7e3a45a3::t_fb912b6314ad25 1-122
+app/src/main/java/p000a/p004b/p006b/p009e/C0048o0.java
+  s_3a3ddd7e3a45a3::t_4eb7984160a022 1-23
+app/src/main/java/p000a/p004b/p006b/p009e/C0056s0.java
+  s_244cfa69a2e666::t_8158a2f23843c8 1-24
+app/src/main/java/p000a/p004b/p006b/p009e/p010w0/C0064a.java
+  s_3a3ddd7e3a45a3::t_7a60be37510f24 1-268
+app/src/main/java/p000a/p004b/p006b/p011f/C0080m.java
+  s_3a3ddd7e3a45a3::t_1668b9ef766a58 1-25
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/AbstractDialogC0090j.java
+  s_244cfa69a2e666::t_e53bee8e29e4f8 1-68
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/DialogC0088h.java
+  s_244cfa69a2e666::t_59c7c8adc4c022 1-300
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/DialogC0092l.java
+  s_244cfa69a2e666::t_44687a8f11889a 1-68
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/DialogC0093m.java
+  s_244cfa69a2e666::t_a1134982959379 1-57
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/ViewOnClickListenerC0091k.java
+  s_244cfa69a2e666::t_ce7490a17719dc 1-125
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/ViewOnClickListenerC0094n.java
+  s_244cfa69a2e666::t_25d7ce343c1563 1-612
+app/src/main/java/p000a/p004b/p006b/p011f/p012n/ViewOnClickListenerC0095o.java
+  s_244cfa69a2e666::t_b1995694ff2192 1-133
+app/src/main/java/p000a/p004b/p006b/p011f/p013o/InterfaceC0096a.java
+  s_3a3ddd7e3a45a3::t_e28d18f04538c9 1-50
+app/src/main/java/p000a/p004b/p015c/InterfaceC0100a.java
+  s_3a3ddd7e3a45a3::t_74516dc5141b8d 1-18
+app/src/main/java/p000a/p004b/p015c/p016b/InterfaceC0101a.java
+  s_3a3ddd7e3a45a3::t_e08961b9ba1d3e 1-11
+app/src/main/java/p000a/p004b/p017d/C0103b.java
+  s_3a3ddd7e3a45a3::t_3fdea37e32428b 1-124
+app/src/main/java/p000a/p004b/p017d/C0107f.java
+  s_3a3ddd7e3a45a3::t_280c87681c22ff 1-132
+app/src/main/java/p000a/p004b/p017d/EnumC0104c.java
+  s_3a3ddd7e3a45a3::t_c7bec0bd42a012 1-41
+app/src/main/java/p000a/p004b/p017d/InterfaceC0105d.java
+  s_3a3ddd7e3a45a3::t_aea758623a1a4f 1-198
+app/src/main/java/p000a/p004b/p017d/p018g/C0131l0.java
+  s_3a3ddd7e3a45a3::t_7cfc90c74bbca5 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0108a.java
+  s_3a3ddd7e3a45a3::t_830573b359942c 1-147
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0109a0.java
+  s_3a3ddd7e3a45a3::t_4cbcbf3b3770d7 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0110b.java
+  s_3a3ddd7e3a45a3::t_cd53b6ae554520 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0111b0.java
+  s_3a3ddd7e3a45a3::t_823a3f38eac75b 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0112c.java
+  s_3a3ddd7e3a45a3::t_37ce0024d4f029 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0113c0.java
+  s_3a3ddd7e3a45a3::t_a276391c406ecf 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0114d.java
+  s_3a3ddd7e3a45a3::t_e6ea1cc663ee23 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0115d0.java
+  s_3a3ddd7e3a45a3::t_86e29a11e407eb 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0116e.java
+  s_3a3ddd7e3a45a3::t_e778cedf32d251 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0117e0.java
+  s_3a3ddd7e3a45a3::t_df39e2c41d5db6 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0118f.java
+  s_3a3ddd7e3a45a3::t_3d734e046e9df0 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0119f0.java
+  s_3a3ddd7e3a45a3::t_5b8ef6d7b1fb69 1-12
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0120g.java
+  s_3a3ddd7e3a45a3::t_db3e830dc32162 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0121g0.java
+  s_3a3ddd7e3a45a3::t_0866d2795b27cb 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0122h.java
+  s_3a3ddd7e3a45a3::t_8193e96ba6bd01 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0123h0.java
+  s_3a3ddd7e3a45a3::t_8295f841388570 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0124i.java
+  s_3a3ddd7e3a45a3::t_3f8131ecdbfeb1 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0125i0.java
+  s_3a3ddd7e3a45a3::t_cba7dd37440f8f 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0126j.java
+  s_3a3ddd7e3a45a3::t_7ad46bb96ce4a4 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0127j0.java
+  s_3a3ddd7e3a45a3::t_15cd9c8531e118 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0128k.java
+  s_3a3ddd7e3a45a3::t_14236a2c5f7ee0 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0129k0.java
+  s_3a3ddd7e3a45a3::t_348de7ac0b7c18 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0130l.java
+  s_3a3ddd7e3a45a3::t_73c7fc329855b5 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0132m.java
+  s_3a3ddd7e3a45a3::t_a54ca18f2bb252 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0133m0.java
+  s_3a3ddd7e3a45a3::t_3178070d91a036 1-13
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0134n.java
+  s_3a3ddd7e3a45a3::t_8b14447c0c4a54 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0135o.java
+  s_3a3ddd7e3a45a3::t_1c30d6918fb786 1-12
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0136p.java
+  s_3a3ddd7e3a45a3::t_f85c09711ce47a 1-12
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0137q.java
+  s_3a3ddd7e3a45a3::t_f71a927a673411 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0138r.java
+  s_3a3ddd7e3a45a3::t_8a18740bb85a3e 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0139s.java
+  s_3a3ddd7e3a45a3::t_0037a5406ba5dd 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0140t.java
+  s_3a3ddd7e3a45a3::t_8172a1de212c94 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0141u.java
+  s_3a3ddd7e3a45a3::t_3bab5ef17d10c6 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0142v.java
+  s_3a3ddd7e3a45a3::t_07da6ba0a78e58 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0143w.java
+  s_3a3ddd7e3a45a3::t_827acca05de672 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0144x.java
+  s_3a3ddd7e3a45a3::t_ed20ab5da2f192 1-13
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0145y.java
+  s_3a3ddd7e3a45a3::t_34393a71583ce8 1-11
+app/src/main/java/p000a/p004b/p017d/p018g/InterfaceC0146z.java
+  s_3a3ddd7e3a45a3::t_a26419c729b0ef 1-11
+app/src/main/java/p000a/p004b/p019e/p020a/C0147a.java
+  s_3a3ddd7e3a45a3::t_a6c19798035eb7 1-84
+app/src/main/java/p000a/p004b/p019e/p021b/C0148a.java
+  s_3a3ddd7e3a45a3::t_b387eee0c588ad 1-31
+app/src/main/java/p000a/p004b/p019e/p021b/C0149b.java
+  s_3a3ddd7e3a45a3::t_dd21f4bf06c1c5 1-340
+app/src/main/java/p000a/p004b/p019e/p022c/C0155f.java
+  s_3a3ddd7e3a45a3::t_7244af48640b40 1-36
+app/src/main/java/p000a/p004b/p019e/p022c/C0157h.java
+  s_3a3ddd7e3a45a3::t_590db7bcfb2e55 1-113
+app/src/main/java/p000a/p004b/p019e/p022c/InterfaceC0156g.java
+  s_3a3ddd7e3a45a3::t_045121621bb17d 1-7
+app/src/main/java/p000a/p004b/p019e/p022c/TextureViewSurfaceTextureListenerC0158i.java
+  s_3a3ddd7e3a45a3::t_329034796fb388 1-66
+app/src/main/java/p000a/p004b/p023f/C0159a.java
+  s_3a3ddd7e3a45a3::t_1387633da427b8 1-34
+app/src/main/java/p000a/p004b/p023f/C0160b.java
+  s_3a3ddd7e3a45a3::t_4362d61f535810 1-18
+app/src/main/java/p000a/p004b/p023f/C0161c.java
+  s_244cfa69a2e666::t_7f3d2fa3aacc00 1-129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "c341243b5c2088bed0548f52e070b687f194ebc7",
+  "prompts": {},
+  "sessions": {
+    "s_244cfa69a2e666": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5e0ad95effeTmemK5GY1r65U1",
+        "model": "inditex/KAIA/deepseek-v4.1-flash"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    },
+    "s_3a3ddd7e3a45a3": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d6839de7bfferoJDeE4w3mk9Pa",
+        "model": "inditex/KAIA/deepseek-v4.1-flash"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    }
+  }
+}
