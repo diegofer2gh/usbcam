@@ -62,7 +62,30 @@ Both actions work on multi-selections: the protocol extracts one clip per comman
 queues the selection and advances on each completion. Storage permission is requested the
 first time an action is used.
 
-### 3. "Report a problem" with the diagnostic log
+### 3. Settings that the vendor shipped hidden
+
+An audit of every view marked `visibility="gone"` (`tools/audit_hidden_views.py`) found two
+screens the vendor built and then disabled:
+
+* **Floating window (PiP)** — `MainService` implements the whole feature (message 4 opens the
+  window, message 5 closes it) and the layout row exists, but nothing ever made the toggle
+  visible. It now appears in **Settings → DVR**, and only when the app may draw over other
+  apps, which is what the window needs.
+* **ADAS tab** — the `settings_adas` layout and the `tab_adas` button both shipped `gone`, and
+  nothing inflated the layout. It is now wired to the real `IAdasService` API (LDW/FCW/stop-go
+  toggles, warning sensitivity, minimum speeds). The tab only appears when an ADAS service
+  actually answers: this APK has no `:adas` process, so on a plain DVR unit it stays hidden
+  instead of offering settings that cannot take effect.
+
+A vendor bug also made the whole tab bar unreachable: `mo215a()` returned early on two fields
+that are never assigned, so Settings always showed the DVR page alone.
+
+Two options were found to be genuinely dead in the shipped APK and stay hidden: the
+**notification** and **snapshot sound** toggles both call handlers (`m415d`, `m425m`) whose
+bodies are empty. Likewise `fast_backward_iv` / `fast_forward_iv` in the player have no
+handler at all — `prev_iv` / `next_iv` are the working ones.
+
+### 4. "Report a problem" with the diagnostic log
 
 `Settings → About → Report a problem` opens a diagnostics screen with:
 
@@ -73,7 +96,7 @@ first time an action is used.
   lines in the body. GitHub's issue form cannot accept file attachments by URL, so the full
   log is offered through the share sheet as well.
 
-### 4. Crash visibility
+### 5. Crash visibility
 
 The original app silently wrote stack traces to `/sdcard/MyDvr/crash`. The fork keeps that
 behaviour but also mirrors them into the diagnostic log, so a crash is included in the next

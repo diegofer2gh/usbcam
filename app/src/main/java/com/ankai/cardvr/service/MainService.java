@@ -225,6 +225,9 @@ public class MainService extends ProxyService {
 
     /* JADX INFO: renamed from: d */
     public final void m415d() {
+        // Vendor stub: the "notification" setting toggles this handler, but the body was
+        // always empty in the shipped APK, so the option is kept hidden in Settings.
+        C0016e.m131a(this, "is_notification");
     }
 
     /* JADX INFO: renamed from: g */
@@ -243,6 +246,9 @@ public class MainService extends ProxyService {
 
     /* JADX INFO: renamed from: m */
     public final void m425m() {
+        // Vendor stub: the "snapshot sound" setting toggles this handler, but the body was
+        // always empty in the shipped APK, so the option is kept hidden in Settings.
+        C0016e.m131a(this, "is_snapshot_sound");
     }
 
     /* JADX INFO: renamed from: o */

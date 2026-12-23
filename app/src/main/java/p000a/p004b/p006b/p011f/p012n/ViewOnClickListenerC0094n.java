@@ -14,6 +14,8 @@ import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.ToggleButton;
 import com.ankai.cardvr.p024ui.MainActivity;
+import com.ankai.coreadas.AdasConfig;
+import p000a.p004b.p005a.HandlerC0003c;
 import com.ankai.coredvr.DvrConfig;
 import com.ankai.coredvr.DvrSettings;
 import com.ankai.coredvr.DvrStatus;
@@ -113,6 +115,12 @@ public class ViewOnClickListenerC0094n extends AbstractDialogC0090j implements V
 
     /* JADX INFO: renamed from: z */
     public SeekBar f262z;
+
+    /* Fork: the ADAS tab, its view and the live config being edited. */
+    private TextView f505A;
+    private View f506B;
+    private AdasConfig f507C;
+    private boolean f508D;
 
     /* JADX INFO: renamed from: a.b.b.f.n.n$a */
     /* JADX INFO: compiled from: SettingsDialog.java */
@@ -298,13 +306,145 @@ public class ViewOnClickListenerC0094n extends AbstractDialogC0090j implements V
                 viewInflate.findViewById(R.id.isp_restore_default_btn).setOnClickListener(this);
             }
         }
-        if (this.f241e == null && this.f242f == null) {
-            return;
-        }
-        this.f239c.setVisibility(0);
+        // Vendor bug: this guard tested two fields that are never assigned anywhere, so the
+        // whole tab bar was skipped and Settings always showed the DVR page alone.
         this.f240d = (TextView) this.f239c.findViewById(R.id.tab_dvr);
         this.f240d.setBackgroundResource(R.color.tab_view_color);
         this.f240d.setOnClickListener(this);
+        m223a(viewInflate);
+        m224b();
+        // One tab is not a tab bar: only show it when the ADAS page actually exists.
+        this.f239c.setVisibility(this.f505A != null ? 0 : 8);
+    }
+
+    /**
+     * Fork: builds the ADAS tab that the vendor left half-finished.
+     *
+     * <p>The shipped layout {@code settings_adas} and the {@code tab_adas} button were both
+     * marked {@code gone} and nothing ever inflated the layout, so the screen simply did not
+     * exist even though the ADAS service API is complete. The tab is only added when an ADAS
+     * service actually answers: this build of the APK has no {@code :adas} process, so on a
+     * plain DVR unit the tab stays hidden instead of offering settings that cannot apply.
+     */
+    private void m224b() {
+        if (!(ProxyService.m694b() instanceof HandlerC0003c)) {
+            return;
+        }
+        HandlerC0003c adas = (HandlerC0003c) ProxyService.m694b();
+        if (!adas.mo17c() || adas.m513a() == null) {
+            return;
+        }
+        final View adasView = LayoutInflater.from(getContext())
+                .inflate(R.layout.settings_adas, (ViewGroup) null);
+        adasView.setLayoutParams(new FrameLayout.LayoutParams(-1, -1, 17));
+        this.f506B = adasView;
+        this.f239c.addView(adasView, 0);
+        adasView.setVisibility(8);
+
+        // Reuse the tab that ships in dialog_settings.xml (it is only marked gone).
+        TextView tab = (TextView) this.f239c.findViewById(R.id.tab_adas);
+        if (tab == null) {
+            return;
+        }
+        tab.setVisibility(0);
+        tab.setOnClickListener(this);
+        this.f505A = tab;
+
+        m225c();
+    }
+
+    /** Fork: loads the live ADAS configuration into the tab. */
+    private void m225c() {
+        View root = this.f506B;
+        if (root == null) {
+            return;
+        }
+        AdasConfig config;
+        try {
+            config = ((HandlerC0003c) ProxyService.m694b()).m513a().m323c();
+        } catch (Exception e) {
+            com.die2ff.usbcam.log.AppLog.e("AdasSettings", "could not read the ADAS config", e);
+            return;
+        }
+        if (config == null) {
+            return;
+        }
+        this.f507C = config;
+
+        ToggleButton ldw = (ToggleButton) root.findViewById(R.id.settings_adas_report_ldw_tb);
+        ldw.setChecked(config.f509n != 0);
+        ldw.setOnCheckedChangeListener(this);
+
+        ToggleButton fcw = (ToggleButton) root.findViewById(R.id.settings_adas_report_fcw_tb);
+        fcw.setChecked(config.f510o != 0);
+        fcw.setOnCheckedChangeListener(this);
+
+        ToggleButton stopgo = (ToggleButton) root.findViewById(R.id.settings_adas_report_stopgo_tb);
+        stopgo.setChecked(config.f511p != 0);
+        stopgo.setOnCheckedChangeListener(this);
+
+        // The vendor uses 1 = low, 2 = middle, 3 = high for both sensitivities.
+        int sensitivity = config.f501f;
+        ((RadioButton) root.findViewById(R.id.settings_adas_warn_low_rb)).setChecked(sensitivity == 1);
+        ((RadioButton) root.findViewById(R.id.settings_adas_warn_middle_rb)).setChecked(sensitivity == 2);
+        ((RadioButton) root.findViewById(R.id.settings_adas_warn_high_rb)).setChecked(sensitivity == 3);
+        ((RadioGroup) root.findViewById(R.id.settings_adas_warn_rg)).setOnCheckedChangeListener(this);
+
+        SeekBar ldwSpeed = (SeekBar) root.findViewById(R.id.settings_adas_ldw_speed_bar);
+        ldwSpeed.setMax(120);
+        ldwSpeed.setProgress(Math.max(0, Math.min(120, config.f505j)));
+        ldwSpeed.setOnSeekBarChangeListener(this);
+        ((TextView) root.findViewById(R.id.settings_adas_ldw_speed_tv))
+                .setText(getContext().getString(R.string.settings_adas_ldw_speed) + " " + config.f505j);
+
+        SeekBar fcwSpeed = (SeekBar) root.findViewById(R.id.settings_adas_fcw_speed_bar);
+        fcwSpeed.setMax(120);
+        fcwSpeed.setProgress(Math.max(0, Math.min(120, config.f506k)));
+        fcwSpeed.setOnSeekBarChangeListener(this);
+        ((TextView) root.findViewById(R.id.settings_adas_fcw_speed_tv))
+                .setText(getContext().getString(R.string.settings_adas_fcw_speed) + " " + config.f506k);
+
+        // The capture-mode row belongs to the calibration wizard, which this APK lacks.
+        root.findViewById(R.id.settings_adas_capture_car_tv).setVisibility(8);
+        root.findViewById(R.id.settings_adas_capture_car_rg).setVisibility(8);
+        root.findViewById(R.id.settings_adas_sound_mode_tv).setVisibility(8);
+        root.findViewById(R.id.settings_adas_sound_mode_rg).setVisibility(8);
+    }
+
+    /** Fork: pushes the edited configuration back to the ADAS service. */
+    private void m226d() {
+        AdasConfig config = this.f507C;
+        if (config == null) {
+            return;
+        }
+        try {
+            ((HandlerC0003c) ProxyService.m694b()).m513a().m317a(config);
+        } catch (Exception e) {
+            com.die2ff.usbcam.log.AppLog.e("AdasSettings", "could not save the ADAS config", e);
+        }
+    }
+
+    /**
+     * Fork: surfaces the floating-window toggle. The vendor shipped it {@code gone} in the
+     * layout even though {@code MainService} implements it completely (message 4 starts the
+     * window, message 5 stops it), so the feature was unreachable from the UI.
+     *
+     * <p>Only shown when the service can actually draw over other apps, which is the
+     * permission the window needs.
+     */
+    private void m223a(View settingsRoot) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M
+                && !android.provider.Settings.canDrawOverlays(getContext())) {
+            return;
+        }
+        View row = settingsRoot.findViewById(R.id.settings_dvr_window_layout);
+        if (row == null) {
+            return;
+        }
+        row.setVisibility(0);
+        ToggleButton toggle = (ToggleButton) settingsRoot.findViewById(R.id.settings_dvr_window_tb);
+        toggle.setChecked(C0016e.m133a(getContext(), "is_window", false));
+        toggle.setOnCheckedChangeListener(this);
     }
 
     /* JADX INFO: renamed from: c */
@@ -351,6 +491,33 @@ public class ViewOnClickListenerC0094n extends AbstractDialogC0090j implements V
                 break;
             case R.id.settings_dvr_window_tb /* 2131034246 */:
                 C0016e.m134b(getContext(), "is_window", z);
+                break;
+            case R.id.settings_adas_report_ldw_tb /* fork */:
+                if (this.f507C != null) {
+                    this.f507C.f509n = z ? 1 : 0;
+                    m226d();
+                }
+                break;
+            case R.id.settings_adas_report_fcw_tb /* fork */:
+                if (this.f507C != null) {
+                    this.f507C.f510o = z ? 1 : 0;
+                    m226d();
+                }
+                break;
+            case R.id.settings_adas_report_stopgo_tb /* fork */:
+                if (this.f507C != null) {
+                    this.f507C.f511p = z ? 1 : 0;
+                    m226d();
+                }
+                break;
+            case R.id.settings_adas_warn_low_rb /* fork */:
+            case R.id.settings_adas_warn_middle_rb /* fork */:
+            case R.id.settings_adas_warn_high_rb /* fork */:
+                if (z && this.f507C != null) {
+                    this.f507C.f501f = compoundButton.getId() == R.id.settings_adas_warn_low_rb ? 1
+                            : (compoundButton.getId() == R.id.settings_adas_warn_middle_rb ? 2 : 3);
+                    m226d();
+                }
                 break;
         }
     }
@@ -437,32 +604,21 @@ public class ViewOnClickListenerC0094n extends AbstractDialogC0090j implements V
                 }
                 break;
             case R.id.tab_adas /* 2131034254 */:
-                TextView textView = this.f240d;
-                if (textView != null) {
-                    textView.setBackgroundResource(android.R.color.transparent);
+                if (this.f506B == null) {
+                    break;
                 }
-                View view2 = this.f243g;
-                if (view2 != null) {
-                    view2.setVisibility(8);
-                }
-                TextView textView2 = this.f241e;
-                if (textView2 != null) {
-                    textView2.setBackgroundResource(R.color.tab_view_color);
-                }
-                View view3 = this.f244h;
-                if (view3 != null) {
-                    view3.setVisibility(0);
-                }
-                TextView textView3 = this.f242f;
-                if (textView3 != null) {
-                    textView3.setBackgroundResource(android.R.color.transparent);
-                }
-                View view4 = this.f245i;
-                if (view4 != null) {
-                    view4.setVisibility(8);
-                }
+                this.f506B.setVisibility(0);
+                this.f243g.setVisibility(8);
+                this.f505A.setBackgroundResource(R.color.tab_view_color);
+                this.f240d.setBackgroundResource(android.R.color.transparent);
                 break;
             case R.id.tab_dvr /* 2131034255 */:
+                if (this.f506B != null) {
+                    this.f506B.setVisibility(8);
+                }
+                if (this.f505A != null) {
+                    this.f505A.setBackgroundResource(android.R.color.transparent);
+                }
                 TextView textView4 = this.f240d;
                 if (textView4 != null) {
                     textView4.setBackgroundResource(R.color.tab_view_color);
@@ -548,6 +704,26 @@ public class ViewOnClickListenerC0094n extends AbstractDialogC0090j implements V
                     ProxyService.m695c().mo62f(progress2);
                     m222c();
                     break;
+                }
+                break;
+            case R.id.settings_adas_ldw_speed_bar /* fork */:
+                if (this.f507C != null) {
+                    this.f507C.f505j = seekBar.getProgress();
+                    ((TextView) ((View) seekBar.getParent()).findViewById(
+                            R.id.settings_adas_ldw_speed_tv))
+                            .setText(getContext().getString(R.string.settings_adas_ldw_speed)
+                                    + " " + seekBar.getProgress());
+                    m226d();
+                }
+                break;
+            case R.id.settings_adas_fcw_speed_bar /* fork */:
+                if (this.f507C != null) {
+                    this.f507C.f506k = seekBar.getProgress();
+                    ((TextView) ((View) seekBar.getParent()).findViewById(
+                            R.id.settings_adas_fcw_speed_tv))
+                            .setText(getContext().getString(R.string.settings_adas_fcw_speed)
+                                    + " " + seekBar.getProgress());
+                    m226d();
                 }
                 break;
             case R.id.isp_contrast_bar /* 2131034162 */:

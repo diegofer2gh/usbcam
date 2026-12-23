@@ -68,8 +68,8 @@
     <string name="settings_adas_capture_car">Capturar vehículo</string>
     <string name="settings_adas_capture_car_distance"> Distance </string>
     <string name="settings_adas_capture_car_time"> Time </string>
-    <string name="settings_adas_fcw_speed">Vehicle collision warn speed:  </string>
-    <string name="settings_adas_ldw_speed">Lane departure warn speed:  </string>
+    <string name="settings_adas_fcw_speed">Aviso de colisión frontal desde:</string>
+    <string name="settings_adas_ldw_speed">Aviso de salida de carril desde:</string>
     <string name="settings_adas_report_fcw">Colisión frontal</string>
     <string name="settings_adas_report_ldw">Salida de carril</string>
     <string name="settings_adas_report_navi">Beep</string>

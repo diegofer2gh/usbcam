@@ -102,6 +102,14 @@ public class HandlerC0003c extends AbstractHandlerC0001a implements InterfaceC01
         return this.f13l;
     }
 
+    /**
+     * Fork: the live ADAS service, or null while it is not bound. The settings screen needs
+     * it to read and write {@code AdasConfig}, which has no wrapper on this class.
+     */
+    public IAdasService m513a() {
+        return this.f13l;
+    }
+
     @Override // p000a.p004b.p015c.InterfaceC0100a
     /* JADX INFO: renamed from: b */
     public boolean mo22b() {

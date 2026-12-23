@@ -1,7 +1,7 @@
 {
-  "versionCode": 50002,
-  "versionName": "1.1.0",
-  "apk": "USBCAM-v1.1.0.apk",
-  "sha256": "9c8edd7b0bf1212968d03f76cfc9d590692f5e7b0207407ef64766d6122b524f",
+  "versionCode": 50003,
+  "versionName": "1.2.0",
+  "apk": "USBCAM-v1.2.0.apk",
+  "sha256": "6b4fe0cfdcc447ad7afd40224a93403dd08530ace9d2af617b1e16bd842d9a21",
   "minSdk": 21
 }
