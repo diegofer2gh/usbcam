@@ -136,6 +136,13 @@ public final class DiagnosticsDialog {
         }
     }
 
+    /**
+     * The only host issues may be filed against. Guarded at runtime so a misconfigured
+     * {@code ISSUE_URL} can never send a report to the vendor (whose servers are gone) or
+     * anywhere else.
+     */
+    private static final String ISSUE_HOST = "github.com/diegofer2gh/usbcam";
+
     public static void openIssue(Context context) {
         try {
             String excerpt = buildExcerpt(context);
@@ -145,6 +152,13 @@ public final class DiagnosticsDialog {
             String title = context.getString(R.string.diagnostics_issue_title,
                     BuildConfig.VERSION_NAME);
             String body = context.getString(R.string.diagnostics_issue_body, excerpt);
+            if (!BuildConfig.ISSUE_URL.contains(ISSUE_HOST)) {
+                AppLog.e("Diagnostics", "refusing to file an issue against "
+                        + BuildConfig.ISSUE_URL + ": not this fork's repository");
+                Toast.makeText(context, context.getString(R.string.diagnostics_issue_failed),
+                        Toast.LENGTH_LONG).show();
+                return;
+            }
             String url = BuildConfig.ISSUE_URL
                     + "?title=" + URLEncoder.encode(title, "UTF-8")
                     + "&labels=" + URLEncoder.encode("bug", "UTF-8")

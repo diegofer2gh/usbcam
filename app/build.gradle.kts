@@ -19,8 +19,8 @@ android {
         applicationId = "com.die2ff.usbcam"
         minSdk = 21
         targetSdk = 28
-        versionCode = 50003
-        versionName = "1.2.0"
+        versionCode = 50004
+        versionName = "1.2.1"
 
         ndk {
             // The vendor only ships armeabi-v7a native code.

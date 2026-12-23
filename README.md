@@ -87,6 +87,21 @@ handler at all — `prev_iv` / `next_iv` are the working ones.
 
 ### 4. "Report a problem" with the diagnostic log
 
+Everything the app reports goes to **this** repository:
+
+| Purpose | URL |
+|---|---|
+| Issue form | `https://github.com/diegofer2gh/usbcam/issues/new` |
+| Update check | `https://api.github.com/repos/diegofer2gh/usbcam/releases/latest` |
+
+Both are `buildConfigField`s in `app/build.gradle.kts`. `DiagnosticsDialog` also re-checks the
+host at runtime and refuses to open an issue anywhere but this repository, so a misconfigured
+build can never send a report to the vendor's dead servers.
+
+The vendor's own `UpgradeService` used to poll `http://www.wceui.com/app/MyDvr` once a week.
+That automatic check has been removed from `MainActivity.m490s()`; the class is still present
+because its local APK-cleanup path (`KEY=-1`) is used, but it no longer touches the network.
+
 `Settings → About → Report a problem` opens a diagnostics screen with:
 
 * a persistent log (`files/logs/usbcam.log`, rotated at 512 KB) that records app start, USB

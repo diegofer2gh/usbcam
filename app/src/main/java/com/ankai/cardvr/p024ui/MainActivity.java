@@ -670,21 +670,10 @@ public class MainActivity extends BaseActivity implements View.OnClickListener, 
         this.f393i = (ImageView) findViewById(R.id.tag_audio_iv);
         this.f394j = (ImageView) findViewById(R.id.tag_sos_iv);
         this.f410z = true;
-        if (C0014c.m121b(this)) {
-            if (UpgradeService.f348f != null) {
-                UpgradeService.m447d();
-            } else {
-                C0160b c0160b = C0016e.f90a;
-                long j = getSharedPreferences(c0160b.f300a, c0160b.f301b).getLong("check_upgrade_time", 0L);
-                long jCurrentTimeMillis = System.currentTimeMillis();
-                if (Math.abs(jCurrentTimeMillis - j) > 604800000) {
-                    Intent intent = new Intent(this, (Class<?>) UpgradeService.class);
-                    intent.putExtra("KEY", 1);
-                    startService(intent);
-                    C0016e.m132a(this, "check_upgrade_time", jCurrentTimeMillis);
-                }
-            }
-        }
+        // Fork: the vendor's UpgradeService polled http://www.wceui.com/app/MyDvr, a host that
+        // no longer answers, once a week. It is replaced by UpdateManager (this repository's
+        // GitHub releases), so the old service is no longer started from here. The updater is
+        // driven from onResume() below.
         m489r();
     }
 
