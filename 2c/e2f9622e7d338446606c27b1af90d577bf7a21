@@ -1,0 +1,27 @@
+README.md
+  s_b9bbdcf48549e2::t_0b9a90232de64c 90-104
+app/build.gradle.kts
+  s_b9bbdcf48549e2::t_ac0c42c5d18b88 22-23
+app/src/main/java/com/ankai/cardvr/p024ui/MainActivity.java
+  s_b9bbdcf48549e2::t_d79162910159b3 673-676
+app/src/main/java/com/die2ff/usbcam/report/DiagnosticsDialog.java
+  s_b9bbdcf48549e2::t_c72973e8fa4210 139-145,155-161
+release/update.json
+  s_b9bbdcf48549e2::t_64df60fd999c35 2-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "2ce2f9622e7d338446606c27b1af90d577bf7a21",
+  "prompts": {},
+  "sessions": {
+    "s_b9bbdcf48549e2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5dfd620effevX9sKHFuOe5Ll5",
+        "model": "inditex/KAIA/deepseek-v4.1-flash"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    }
+  }
+}
