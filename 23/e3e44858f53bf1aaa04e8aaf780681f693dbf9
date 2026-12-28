@@ -1,0 +1,19 @@
+app/src/main/java/com/ankai/cardvr/service/MainService.java
+  s_9d60e65ff13712::t_4feab6859dd66d 68-75,198-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23e3e44858f53bf1aaa04e8aaf780681f693dbf9",
+  "prompts": {},
+  "sessions": {
+    "s_9d60e65ff13712": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d439eb2b8ffeEyn0linaHn1Wyc",
+        "model": "inditex/KAIA/deepseek-v4.1-flash_high"
+      },
+      "human_author": "Diego Fernandez Fernandez <diegoff@tempe.es>"
+    }
+  }
+}
