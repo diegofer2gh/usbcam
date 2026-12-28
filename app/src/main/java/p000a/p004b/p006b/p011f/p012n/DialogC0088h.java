@@ -211,7 +211,11 @@ public class DialogC0088h extends AbstractDialogC0090j {
         if (C0010d.m113c(getContext(), "security")) {
             int iNativeGet = Security.nativeGet();
             if (iNativeGet == -1) {
-                str = "Crack";
+                // The native check still compares against the vendor certificate, which this
+                // fork cannot have, so -1 is the expected answer here. The gate it feeds in
+                // MyDvr::connect() is patched out (README, "Signature gate"); this value is
+                // only reported for diagnostics.
+                str = "Fork (not the vendor key)";
             } else if (iNativeGet != 0) {
                 str = iNativeGet != 1 ? "" : "Private";
             } else {

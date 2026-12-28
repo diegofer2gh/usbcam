@@ -10,7 +10,8 @@ and continues development here.
   and `p000a/**` are the decompiled vendor code, kept in their original packages because
   `libidvr.so` registers its JNI methods by those exact class names.
 * Native libraries: `app/src/main/jniLibs/armeabi-v7a/{libidvr,libsecurity}.so` (vendor
-  binaries, unchanged — there is no source for them).
+  binaries). `libidvr.so` carries one documented byte patch, see
+  [Signature gate](#signature-gate) below.
 
 ---
 
@@ -117,11 +118,54 @@ The original app silently wrote stack traces to `/sdcard/MyDvr/crash`. The fork 
 behaviour but also mirrors them into the diagnostic log, so a crash is included in the next
 issue report.
 
+### 6. Signature gate
+
+`libidvr.so` refuses to talk to the camera unless the APK is signed with the vendor's
+certificate. Two independent checks enforce it:
+
+* **Java, cosmetic.** `MainService` compares the installed certificate's MD5 against
+  `80:6E:E5:…` and, on a mismatch, paints a red **Crack** badge over the preview
+  (`MainActivity.mo470k`). This fork is signed with its own key, so the expected value is now
+  `MainService.FORK_CERTIFICATE_MD5` — the badge means "not signed by this fork".
+* **Native, fatal.** `MyDvr::connect()` (offset `0x19030` in `libidvr.so`) derives a value from
+  the APK signature, compares it against `0x1CE2DD5E`, and on a mismatch sets the device index
+  to `-1` and falls into its error path, returning `0`:
+
+  ```
+  0x190F4  blx  getSignatureKey()
+  0x190F8  ldr  r6, =0x1CE2DD5E
+  0x190FA  cmp  r0, r6
+  0x190FC  ite  eq
+  0x190FE  moveq r6, sb
+  0x19100  movne.w r6, #-1
+  ...
+  0x19152  adds r3, r6, #1
+  0x19154  bne  0x191EC          ; r6 == -1 -> error path, connect() returns 0
+  ```
+
+  With `connect()` failing there is no frame, `DvrStatus` stays null and
+  `MainActivity.m481a(null)` disables every action — including Settings — which is why the
+  screen opened but nothing worked.
+
+  `tools/patch_libidvr_signature_gate.py` replaces those three instructions with an
+  unconditional `mov r6, sb` plus Thumb NOPs, so the already validated device index is always
+  used. It is idempotent, refuses to touch a different library build, and is the only change
+  made to the vendor binaries: 8 bytes at `0x190FC`, nothing else.
+
+Both checks are about *this* APK being signed by *this* fork; the vendor's private key is not
+available and its servers are gone.
+
 ---
 
 ## Building
 
 Requirements: JDK 17, Android SDK 34, `armeabi-v7a` only (the vendor `.so` files).
+
+The app targets API 28 and is built with `extractNativeLibs=false`, so the native libraries
+must stay page-aligned in the APK (Gradle handles this). On Android 9 head units the APK is
+also signed with the v1 (JAR) scheme, which manual sideloading from a file manager requires.
+`./gradlew :app:assembleRelease` produces all of this; verify with `apksigner verify` and
+`zipalign -c -p 4`.
 
 ```bash
 export JAVA_HOME=/path/to/jdk17
@@ -175,6 +219,10 @@ tools/                                 decompilation helpers (see below)
    `tools/fix_aidl_throws.py` repair the mechanical defects (invalid `??` locals, mangled
    try/catch, synthetic outer-instance fields, dropped AIDL members). They are idempotent
    and documented so the process can be repeated for a future vendor APK.
+3. `tools/patch_libidvr_signature_gate.py` applies the single documented byte patch to
+   `libidvr.so` (see [Signature gate](#signature-gate)). The patched library is committed, so
+   a plain `assembleRelease` is enough; re-run the script only when the vendor `.so` is
+   replaced. It is idempotent and exits non-zero if the library is not the expected build.
 
 ## Legal
 

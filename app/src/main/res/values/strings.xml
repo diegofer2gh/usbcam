@@ -185,4 +185,6 @@
     <string name="share_chooser">Send the recording to…</string>
     <string name="share_failed">Could not prepare the file to share.</string>
     <string name="share_permission_needed">Storage permission is needed to save recordings outside the camera.</string>
+    <!-- Fork: badge shown when the APK is not signed with this fork's key -->
+    <string name="fork_badge_unofficial">Unofficial build</string>
 </resources>

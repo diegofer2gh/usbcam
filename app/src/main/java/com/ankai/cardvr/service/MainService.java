@@ -65,6 +65,14 @@ public class MainService extends ProxyService {
     /* JADX INFO: renamed from: x */
     public static boolean f329x = false;
 
+    /**
+     * MD5 of the certificate this build is signed with, in the {@code AA:BB:…} form produced
+     * by {@code C0161c.m312a}. The vendor hard-coded its own certificate here to flag
+     * re-signed builds with a "Crack" badge; the fork declares its own instead.
+     */
+    public static final String FORK_CERTIFICATE_MD5 =
+            "4B:CE:F8:EC:EC:32:13:9D:EB:BA:16:EE:E5:4D:28:21";
+
     /* JADX INFO: renamed from: y */
     public static String f330y = "";
 
@@ -187,7 +195,12 @@ public class MainService extends ProxyService {
             Signature signature = (signatureArr == null || signatureArr.length <= 0) ? null : signatureArr[0];
             if (signature != null) {
                 MainService.f330y = C0161c.m312a(signature.toByteArray());
-                MainService.f329x = !"80:6E:E5:C9:85:FE:D5:79:E4:36:88:2B:C3:30:C1:FD".equals(MainService.f330y);
+                // The vendor compared against its own certificate and painted a red "Crack"
+                // badge over the preview for anything else. This fork is signed with its own
+                // key (the vendor's private key is not available), so the expected value is
+                // this build's certificate: the badge means "not signed by this fork", not
+                // "not signed by the vendor".
+                MainService.f329x = !MainService.FORK_CERTIFICATE_MD5.equals(MainService.f330y);
             }
             return null;
         }
