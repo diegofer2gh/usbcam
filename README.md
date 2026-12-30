@@ -99,6 +99,20 @@ Both are `buildConfigField`s in `app/build.gradle.kts`. `DiagnosticsDialog` also
 host at runtime and refuses to open an issue anywhere but this repository, so a misconfigured
 build can never send a report to the vendor's dead servers.
 
+The screen offers three actions, so the log is recoverable even on a head unit with no browser
+and no share target:
+
+* **Copy log** — puts the whole report on the clipboard.
+* **Share log** — exports it to `cache/share` and opens the system share sheet.
+* **GitHub issue** — opens the pre-filled issue. If no browser is installed it falls back to
+  copying the log and says so.
+
+Nothing in that path requires an `Activity`. It used to receive the About dialog's context and
+cast it to one, but `Dialog.getContext()` returns the `ContextThemeWrapper` the dialog creates
+for itself, so the cast threw `ClassCastException` and the button killed the app. Every failure
+is now caught and reported in place, and the vendor's uncaught-exception handler also writes the
+stack trace into this log (`AppLog.e("Crash", …)`), so a crash shows up in the next report.
+
 The vendor's own `UpgradeService` used to poll `http://www.wceui.com/app/MyDvr` once a week.
 That automatic check has been removed from `MainActivity.m490s()`; the class is still present
 because its local APK-cleanup path (`KEY=-1`) is used, but it no longer touches the network.
@@ -115,8 +129,20 @@ because its local APK-cleanup path (`KEY=-1`) is used, but it no longer touches 
 ### 5. Crash visibility
 
 The original app silently wrote stack traces to `/sdcard/MyDvr/crash`. The fork keeps that
-behaviour but also mirrors them into the diagnostic log, so a crash is included in the next
-issue report.
+behaviour but also mirrors them into the diagnostic log (`AppLog.e("Crash", …)`), so a crash is
+included in the next issue report.
+
+### 5b. Telling it apart from the vendor app
+
+Both APKs can be installed side by side (different `applicationId`), so the fork has to be
+identifiable at a glance:
+
+* **Name** — the launcher label is `USBCAM` in every locale; the vendor builds called
+  themselves *HD DVR* / 高清记录仪.
+* **Icon** — same artwork, recoloured from the vendor's light blue `#01AAEF` to green `#00B060`
+  by keeping each pixel's luminance, so the anti-aliased edges stay smooth. The file is
+  `app/src/main/res/drawable-xhdpi/ic_launcher.png` and the About dialog reuses it, so both the
+  launcher and the About screen show the fork's colour.
 
 ### 6. Signature gate
 

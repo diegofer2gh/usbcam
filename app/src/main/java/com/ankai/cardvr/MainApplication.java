@@ -144,6 +144,15 @@ public class MainApplication extends Application {
     /* JADX INFO: renamed from: a */
     public /* synthetic */ void m375a(Thread thread, Throwable th) {
         Thread.UncaughtExceptionHandler uncaughtExceptionHandler;
+        // Fork: the vendor only wrote the stack trace to /sdcard/MyDvr/crash, which needs a
+        // file manager to read. Record it in the in-app log as well, so the next report from
+        // "Report a problem" carries the reason the app died.
+        try {
+            com.die2ff.usbcam.log.AppLog.e("Crash", "uncaught exception in " + thread.getName(),
+                    th);
+        } catch (Throwable ignored) {
+            // Logging must never replace the original failure.
+        }
         if (!m376a(th) && (uncaughtExceptionHandler = this.f320d) != null) {
             uncaughtExceptionHandler.uncaughtException(thread, th);
             return;

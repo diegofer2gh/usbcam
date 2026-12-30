@@ -146,7 +146,10 @@ public class ViewOnClickListenerC0089i extends AbstractDialogC0090j implements V
                 break;
             case R.id.about_report_issue_btn /* 2131034115 */:
                 dismiss();
-                DiagnosticsDialog.show((android.app.Activity) getContext());
+                // getContext() is this Dialog's ContextThemeWrapper, not the Activity, so
+                // casting it here threw ClassCastException and killed the app. The screen
+                // only needs a Context and unwraps the Activity itself when it needs one.
+                DiagnosticsDialog.show(getContext());
                 break;
         }
     }

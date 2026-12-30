@@ -7,7 +7,7 @@
     <string name="adas_off">ADAS desactivado</string>
     <string name="adas_on">ADAS activado</string>
     <string name="app_ar">AR</string>
-    <string name="app_name">HD DVR</string>
+    <string name="app_name">USBCAM</string>
     <string name="app_network_anomaly">Network anomaly</string>
     <string name="app_version">Versión de la app:</string>
     <string name="audio_off">Audio desactivado</string>
@@ -177,6 +177,9 @@
     <string name="diagnostics_share">Share log</string>
     <string name="diagnostics_issue">GitHub issue</string>
     <string name="diagnostics_share_chooser">Share the diagnostic log</string>
+    <string name="diagnostics_copy">Copiar log</string>
+    <string name="diagnostics_copy_done">Log copiado al portapapeles.</string>
+    <string name="diagnostics_issue_no_browser">No hay navegador. El log se ha copiado al portapapeles.</string>
     <string name="diagnostics_share_failed">Could not share the log.</string>
     <string name="diagnostics_issue_failed">Could not open the browser.</string>
     <string name="diagnostics_issue_title">USBCAM v%1$s — diagnostic report</string>
